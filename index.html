@@ -462,7 +462,12 @@ function drawBackground() {
     for (let i = 0; i < matrixColumns.length; i++) {
         // Only draw randomly to keep it sparse like stars/rain
         if (Math.random() > 0.95) {
-            const char = String.fromCharCode(0x30A0 + Math.random() * 96);
+            const chars = 
+"abcdefghijklmnopqrstuvwxyz" +
+"0123456789" +
+"αβγδεζηθικλμνξοπρστυφχψω";
+
+const char = chars[Math.floor(Math.random() * chars.length)];
             bgCtx.fillText(char, i * fontSize, matrixColumns[i] * fontSize);
         }
         
